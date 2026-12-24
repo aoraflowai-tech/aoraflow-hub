@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "baydeep": { "type": "http", "url": "https://mcp.baydeep.com/mcp" },
+    "buffer": { "type": "http", "url": "https://mcp.buffer.com/mcp" },
+    "post-bridge": { "type": "http", "url": "https://www.post-bridge.com/api/mcp/mcp" },
+    "posty": { "type": "http", "url": "https://api.posty.hu/mcp-oauth" },
+    "bulkpublish": { "type": "http", "url": "https://mcp.bulkpublish.com/mcp" },
+    "postfast": { "type": "http", "url": "https://mcp.postfa.st/mcp" },
+    "apollo": { "type": "http", "url": "https://mcp.apollo.io/mcp" },
+    "kommo": { "type": "http", "url": "https://mcp.kommo.com/mcp" },
+    "omnisend": { "type": "http", "url": "https://mcp.omnisend.com/v2/mcp" },
+    "chat33": { "type": "http", "url": "https://chat33.io/api/mcp/mcp" },
+    "gamma": { "type": "http", "url": "https://mcp.gamma.app/mcp" },
+    "canva": { "type": "http", "url": "https://mcp.canva.com/mcp" },
+    "notion": { "type": "http", "url": "https://mcp.notion.com/mcp" },
+    "stripe": { "type": "http", "url": "https://mcp.stripe.com/" },
+    "paypal": { "type": "http", "url": "https://mcp.paypal.com/sse" },
+    "browserless": { "type": "http", "url": "https://mcp.browserless.io/mcp" }
+  }
+}
