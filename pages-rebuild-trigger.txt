@@ -1,1 +1,1 @@
-Pages rebuild trigger — static deploy without Jekyll — 2026-12-31T05:40:00+08:00 — commit after adding .nojekyll to skip markdown processing of content/ packs
+Pages rebuild trigger — static deploy without Jekyll (.nojekyll in place) — 2026-12-31T06:35:00+08:00 — bump to force a fresh pages build and deployment
