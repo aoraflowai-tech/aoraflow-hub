@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AoraFlow Hub growth dashboard: live KPI board for traffic, leads, sales and affiliate revenue. Real data only, updated weekly.">
+<link rel="canonical" href="https://aoraflowai-tech.github.io/aoraflow-hub/dashboard.html">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AoraFlow Hub">
+<meta property="og:title" content="AoraFlow Hub | Growth Dashboard">
+<meta property="og:description" content="Real KPI board: traffic, leads, sales, affiliate commissions. No invented numbers.">
+<title>AoraFlow Hub | Growth Dashboard</title>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+" (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_wu2ASLuxGeVAfY9YRQyQyVxLTpJ5sjrUUrF5KTxwy8cY',{api_host:'https://us.i.posthog.com',defaults:'2026-08-30'});
+</script>
+<script src="./assets/js/track.js" defer></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--line:#26374e;--text:#f3f6fc;--muted:#b7c4d6;--accent:#9bc5ff;--button:#dceaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c3555 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}
+main{width:min(1040px,calc(100% - 36px));margin:auto;padding:58px 0 38px}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em;margin:10px 0 6px}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.lead{color:var(--muted);max-width:680px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:22px 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.95rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#16263c;color:var(--accent);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:750}
+.badge.live{background:#12351f;color:#7ee2a0}.badge.pending{background:#3a2c12;color:#f2c879}.badge.zero{background:#253349;color:#b7c4d6}
+td.num{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--muted);font-size:.9rem;text-align:center}
+a.text-link{color:var(--accent);text-underline-offset:4px}
+@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}tr{margin-bottom:10px;border-bottom:1px solid var(--line)}th{display:none}td{border:none;padding:4px 14px}td:first-child{font-weight:750;padding-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">AoraFlow Hub</div>
+<h1>Growth Dashboard</h1>
+<p class="lead">One board for reach, leads, sales and affiliate revenue across all AoraFlow projects. Real recorded values only; every metric without a connected source is marked pending, never guessed.</p>
+</header>
+<div class="note">Last updated: 2026-12-31. Values refresh weekly from <code>data/metrics.csv</code>, platform dashboards and partner order reports. PostHog analytics is installed on the hub pages.</div>
+<table>
+<thead><tr><th>Metric</th><th>Current value</th><th>Source</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Global Reach</td><td class="num">&mdash;</td><td>PostHog + channel dashboards</td><td><span class="badge pending">Pending first cycle</span></td></tr>
+<tr><td>Website Visitors</td><td class="num">&mdash;</td><td>PostHog (hub pages)</td><td><span class="badge live">Installed</span></td></tr>
+<tr><td>Organic Search Traffic</td><td class="num">&mdash;</td><td>PostHog referrers + Google Search Console (to connect)</td><td><span class="badge pending">Pending connection</span></td></tr>
+<tr><td>Social Traffic</td><td class="num">&mdash;</td><td>UTM capture (track.js) + PostHog</td><td><span class="badge live">Installed</span></td></tr>
+<tr><td>Click-Through Rate</td><td class="num">&mdash;</td><td>Channel dashboards</td><td><span class="badge pending">Manual entry</span></td></tr>
+<tr><td>Leads</td><td class="num">0 recorded</td><td>Newsletter opt-ins (campaign page)</td><td><span class="badge zero">Zero recorded</span></td></tr>
+<tr><td>Conversion Rate</td><td class="num">&mdash;</td><td>Leads divided by visitors, weekly</td><td><span class="badge pending">Pending first cycle</span></td></tr>
+<tr><td>Paying Customers</td><td class="num">0 recorded</td><td>Ko-fi + Payhip dashboards</td><td><span class="badge zero">Zero recorded</span></td></tr>
+<tr><td>Total Sales</td><td class="num">$0 recorded</td><td>Ko-fi + Payhip dashboards</td><td><span class="badge zero">Zero recorded</span></td></tr>
+<tr><td>Affiliate Clicks</td><td class="num">&mdash;</td><td>Click tracker (to connect)</td><td><span class="badge pending">Pending connection</span></td></tr>
+<tr><td>Affiliate Commissions</td><td class="num">&mdash;</td><td>AliExpress order report (BayDeep, not connected in session)</td><td><span class="badge pending">Pending connection</span></td></tr>
+<tr><td>Revenue by Channel</td><td class="num">&mdash;</td><td>data/metrics.csv (weekly)</td><td><span class="badge pending">Manual entry</span></td></tr>
+<tr><td>Customer Acquisition Cost</td><td class="num">&mdash;</td><td>Only when paid cost data exists</td><td><span class="badge zero">No paid spend</span></td></tr>
+<tr><td>Returning Customers</td><td class="num">&mdash;</td><td>Store dashboards</td><td><span class="badge pending">Manual entry</span></td></tr>
+</tbody>
+</table>
+<div class="note">To move a metric from pending to live: connect the matching source (PostHog dashboard confirmation, Google Search Console, a click tracker for partner links, BayDeep for AliExpress orders) or paste the weekly manual numbers into <code>data/metrics.csv</code> in the repository.</div>
+<footer>
+<p><a class="text-link" href="./">Hub home</a> &middot; <a class="text-link" href="./services.html">Services</a> &middot; <a class="text-link" href="./partners.html">Partner resources</a> &middot; <a class="text-link" href="./campaigns/creativecornerla/">Launch campaign</a></p>
+<p>CreativeCornerLA and KiddoEnglish4Kids report separately; their numbers are never merged.</p>
+</footer>
+</main>
+</body>
+</html>
