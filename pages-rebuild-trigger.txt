@@ -1,0 +1,1 @@
+Pages rebuild trigger: 2026-12-30 20:24 UTC. Latest deploy should include: updated index.html (links hub navigation + disclosure footer), fixed links-hub.html (live AliExpress 7 percent tracked link, Payhip store, both TikTok channels), daily pack content/daily/2026-12-30, partners.html, services.html.
