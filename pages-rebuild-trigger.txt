@@ -1,1 +1,1 @@
-Pages rebuild trigger — static deploy without Jekyll (.nojekyll in place) — 2026-12-31T06:35:00+08:00 — bump to force a fresh pages build and deployment
+Pages rebuild trigger — static deploy without Jekyll (.nojekyll in place) — 2026-12-31T15:20:00+08:00 — bump to force a fresh pages build and CDN cache purge (EO-02 P0 verification)
