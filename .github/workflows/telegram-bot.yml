@@ -1,0 +1,98 @@
+name: telegram-bot
+
+# بوت تيليجرام (@AoraFlow_AI_Bot) عبر GitHub Actions — مستودع عام = دقائق مجانية غير محدودة.
+# التصميم: كل تشغيل يجري polling متصلًا حتى 355 دقيقة، وcron كل 15 دقيقة يُبقي على
+# "تشغيل منتظر" جديد (GitHub يحتفظ بأحدث انتظار فقط في مجموعة concurrency)،
+# فعند انتهاء التشغيل الحالي يبدأ البديل فورًا — تغطية شبه متصلة بأكبر فجوة بالثواني،
+# ونسخة واحدة فقط من البوت في أي لحظة (لا خطأ 409 من تيليجرام).
+# شفافية: GitHub Actions ليست استضافة SLA مضمونة — قد تتأخر الجدولة زمنيًا.
+# الأمان: TELEGRAM_BOT_TOKEN يُقرأ من GitHub Secrets حصرًا، لا يُطبع ولا يُسجَّل.
+# سجلات البوت آمنة للعام: أوامر وأحداث فقط، بلا معرفات محادثات ولا نصوص مستخدمين ولا Token.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: "selftest = فحص فقط بلا رسائل | run = تشغيل متصل"
+        required: false
+        default: "run"
+        type: choice
+        options:
+          - run
+          - selftest
+      announce_text:
+        description: "نص منشور للقناة @AoraFlowAI — يُنشر فقط إذا حُدِّد (عبر --announce)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "*/15 * * * *"   # يحافظ على تشغيل منتظر جديد كل 15 دقيقة للتسليم الفوري
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/telegram-bot.yml"
+      - "telegram_bot.py"
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: Self-test (no messages sent)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: telegram-selftest
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify bot / webhook state / channel admin permission
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            if [ "${{ github.event_name }}" = "push" ]; then
+              echo "::warning::TELEGRAM_BOT_TOKEN secret not set yet - selftest skipped. Add it in Settings > Secrets and variables > Actions."
+              exit 0
+            fi
+            echo "::error::TELEGRAM_BOT_TOKEN secret is missing. Add it in Settings > Secrets and variables > Actions, then re-run."
+            exit 1
+          fi
+          python3 telegram_bot.py --selftest
+
+  bot-run:
+    name: Continuous polling (single instance)
+    needs: selftest
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_mode != 'selftest') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: telegram-bot-live
+      cancel-in-progress: false   # يُبقي أحدث تشغيل منتظر ليدور فور انتهاء الحالي — بلا تداخل
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poll for ~5h55m (next scheduled run takes over seamlessly)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "::warning::TELEGRAM_BOT_TOKEN secret not set - polling skipped. Add it once in Settings > Secrets and variables > Actions."
+            exit 0
+          fi
+          python3 telegram_bot.py
+
+  announce:
+    name: Publish channel post (--announce)
+    needs: selftest
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.announce_text != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: telegram-announce
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post to @AoraFlowAI
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ANNOUNCE_TEXT: ${{ inputs.announce_text }}
+        run: python3 telegram_bot.py --announce "$ANNOUNCE_TEXT"
