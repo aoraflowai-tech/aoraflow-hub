@@ -94,10 +94,25 @@ def products_text():
 
 
 MENU_TEXT = (
-    "<b>Welcome to Creative Corner LA.</b>\n"
-    "Practical digital products for creators, freelancers and small businesses.\n\n"
-    "Use the buttons below or the commands:\n"
-    "/about /projects /products /services /affiliate /free /support"
+    "<b>Welcome to AoraFlow AI!</b>\n"
+    "\n"
+    "Your hub for digital products, creative resources, online services, and affiliate opportunities.\n"
+    "\n"
+    "<b>Our projects:</b>\n"
+    "\n"
+    "- CreativeCornerLA – Digital products, templates, and AI resources for creators, freelancers, and businesses.\n"
+    "- KiddoEnglish4Kids – English learning resources and printable activities for children aged 4–8.\n"
+    "\n"
+    "<b>Explore more:</b> Free resources, digital services, partnerships, and affiliate offers.\n"
+    "\n"
+    "Commands:\n"
+    "/about\n"
+    "/projects\n"
+    "/products\n"
+    "/services\n"
+    "/affiliate\n"
+    "/free\n"
+    "/support"
 )
 
 
