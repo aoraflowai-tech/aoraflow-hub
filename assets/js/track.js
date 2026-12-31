@@ -55,4 +55,23 @@
       });
     }
   });
+
+  // Capture every click on tagged CTAs (buttons and links with data-attr)
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    var link = null;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute('data-attr')) { link = el; break; }
+      el = el.parentNode;
+    }
+    if (link && window.posthog) {
+      try {
+        window.posthog.capture('cta_click', {
+          attr: link.getAttribute('data-attr'),
+          href: link.getAttribute('href'),
+          page: window.location.pathname
+        });
+      } catch (err) { /* analytics down */ }
+    }
+  }, true);
 })();
