@@ -5,7 +5,7 @@ Base: `https://aoraflowai-tech.github.io/aoraflow-hub/campaigns/creativecornerla
 
 Rule from the directive: a different UTM campaign/content identifier for every platform and every offer. Content ID pattern: `{platform}-v{n}-{offer-slug}`.
 
-Offer slugs: `aiguides` (25 Free AI Tools Guide $9), `ffkit` (Freelancer Client Kit $19), `canva` (12k+ Canva Templates), `svc` (digital services), `office` (AliExpress affiliate list — routes to partners.html).
+Offer slugs (prices corrected 2027-01-01 evening vs the live Ko-fi catalog — see 00-sprint-plan.md Day-2 correction): `aiguides` (25 Free AI Tools Guide — FREE lead magnet, $0), `ffkit` (Freelancer AI Client & Content System: 31 Prompts & Tracker, $5), `canva` (All-in-One 43 Canva Templates Mega Bundle, $5), `svc` (digital services), `office` (AliExpress affiliate list — routes to partners.html).
 
 ## Campaign page links (videos v1–v4)
 
@@ -38,7 +38,7 @@ Offer slugs: `aiguides` (25 Free AI Tools Guide $9), `ffkit` (Freelancer Client 
 
 ## Kiddo namespace — fully isolated (never used by CC)
 
-Campaign `kiddo_acq_2027_01`, content IDs `kdd-YYYYMMDD-vN`, base `https://payhip.com/KiddoEnglish4kids` — see the Kiddo sprint plan (kiddo-campaign). No `sprint7_jan` tag ever appears on a Kiddo asset; no `kiddo_` tag ever appears on a CC asset.
+Campaign `kiddo_acq_2027_01`, content IDs `kdd-YYYYMMDD-vN`, base `https://payhip.com/KiddoEnglish4kids` — see `kiddoenglish4kids/sprint7/00-kiddo-sprint-plan.md`. No `sprint7_jan` tag ever appears on a Kiddo asset; no `kiddo_` tag ever appears on a CC asset.
 
 ## Measurement status (Day 1)
 
