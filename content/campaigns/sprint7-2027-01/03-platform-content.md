@@ -38,3 +38,31 @@ Identity verified 2027-01-01 18:52 Algiers ("Creative Corner", aoraflowai@gmail.
 - A pack below is "ready", never "published" — the publish-log.md entry appears only with a live URL + exact time (Africa/Algiers).
 - Each platform post uses ONLY its own UTM row — verification of click source stays clean.
 - Affiliate video (v5) carries the disclosure on-screen AND in the description on both platforms.
+
+## Day 2 ready pack (prepared 2027-01-01 evening Algiers — publish gate: 2027-01-02)
+
+Gate check before posting: LinkedIn identity verified 2027-01-01 22:19 Algiers ("Creative Corner", aoraflowai@gmail.com). Cap discipline: 1–2/day — 2 posts already went out on 01-01 (14:10 corner-1 + 19:45 kickoff), so NOTHING is posted tonight; the d2 post executes on 2027-01-02.
+
+### LinkedIn d2 (ffkit angle — UTM row li-d2-ffkit already in 02-utm-matrix.md; prices corrected to live storefront)
+
+Full text (question-first per the demand-validation directive; zero fabricated claims — no invented lost-client story, no invented stats):
+
+"We're asking freelancers one question this week:
+Which single document do you trust least in your own client process — the proposal, the contract, the invoice, or the brief?
+
+If you've ever rebuilt one of those from scratch late at night, there's a small fix: the Freelancer AI Client & Content System (31 prompts + tracker), $5 on our Ko-fi shop.
+
+Answer below — real answers only, and we'll publish the honest pattern summary at the end of the sprint. The free 25-tool guide stays open on the same page.
+
+[link]
+
+#freelancing #contracts #solopreneur"
+
+Link line to paste as-is:
+https://aoraflowai-tech.github.io/aoraflow-hub/campaigns/creativecornerla/?utm_source=linkedin&utm_medium=social&utm_campaign=sprint7_jan&utm_content=li-d2-ffkit
+
+### Video publish status (honest, unchanged)
+
+- CC v1–v5 renders re-verified 2027-01-01 22:18 Algiers (ffprobe): H.264, 1080x1920, 30fps, 33.000s each, 4.3–5.0 MB — all intact. Kiddo K1/K2 same check: intact (5.4/4.8 MB).
+- TikTok @creativecornerla + YouTube Shorts @mimochin2012: no publish API connected — owner manual upload from the packs above; publish-log entry only after a live URL exists.
+- LinkedIn video: skipped deliberately — the connected tool has no public MP4 hosting to feed the video upload, and no false publish claim is made. Text d2 post is the Day-2 LinkedIn action.
