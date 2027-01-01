@@ -146,3 +146,25 @@
     }
   }, true);
 })();
+
+// --- Test-mode separation (analytics honesty rule) ---
+// Sessions opened with ?test=1 or ?posthog_test=1 are TEST sessions. A persistent
+// test_mode super property is registered so EVERY event fired in that session
+// (utm_touch, cta_click, newsletter attribution, game_*) carries test_mode=true
+// and is excluded from real-traffic dashboards. Sessions without the parameter
+// are never tagged. Backward compatible: no event shape changes.
+(function () {
+  var isTest = false;
+  try {
+    var q = new URLSearchParams(window.location.search);
+    if (q.get('test') === '1' || q.get('posthog_test') === '1') {
+      localStorage.setItem('aoraflow_test_mode', '1');
+    }
+    isTest = localStorage.getItem('aoraflow_test_mode') === '1';
+  } catch (e) { /* storage unavailable */ }
+  if (window.posthog && isTest) {
+    try { window.posthog.register({ test_mode: true }); } catch (e) { /* analytics down */ }
+  }
+  window.AoraFlowTrack = window.AoraFlowTrack || {};
+  window.AoraFlowTrack.isTestSession = isTest;
+})();

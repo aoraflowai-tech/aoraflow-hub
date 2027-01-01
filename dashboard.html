@@ -63,6 +63,17 @@ a.text-link{color:var(--accent);text-underline-offset:4px}
 </tbody>
 </table>
 <div class="note">To move a metric from pending to live: connect the matching source (PostHog dashboard confirmation, Google Search Console, a click tracker for partner links, BayDeep for AliExpress orders) or paste the weekly manual numbers into <code>data/metrics.csv</code> in the repository.</div>
+<h2 style="font-size:1.5rem;letter-spacing:-.02em;margin:36px 0 10px">Games lane (AoraFlow Games &mdash; separate from CC/Kiddo).</h2>
+<p class="lead" style="margin:0 0 14px">Wired live on Pages 2027-01-02 (PR #7 merge). Funnel: <code>game_visit</code> &rarr; <code>game_play_click</code> &rarr; <code>game_session_outbound</code>. Real visitor sessions only: sessions opened with <code>?test=1</code> carry a <code>test_mode</code> property and are excluded from every count below. Ad revenue is never claimed before a GameMonetize dashboard read.</p>
+<table>
+<thead><tr><th>Metric</th><th>Current value</th><th>Source</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>game_visit</td><td class="num">0 recorded</td><td>PostHog &mdash; games/aqool-daily-word.html</td><td><span class="badge zero">Live &mdash; zero recorded</span></td></tr>
+<tr><td>game_play_click</td><td class="num">0 recorded</td><td>PostHog &mdash; play button</td><td><span class="badge zero">Live &mdash; zero recorded</span></td></tr>
+<tr><td>game_session_outbound</td><td class="num">0 recorded</td><td>PostHog &mdash; outbound to original GameMonetize hosting</td><td><span class="badge zero">Live &mdash; zero recorded</span></td></tr>
+<tr><td>GameMonetize ad revenue</td><td class="num">$0 claimed</td><td>GameMonetize dashboard (owner read pending)</td><td><span class="badge pending">Pending dashboard read</span></td></tr>
+</tbody>
+</table>
 <footer>
 <p><a class="text-link" href="./">Hub home</a> &middot; <a class="text-link" href="./services.html">Services</a> &middot; <a class="text-link" href="./partners.html">Partner resources</a> &middot; <a class="text-link" href="./campaigns/creativecornerla/">Launch campaign</a></p>
 <p>CreativeCornerLA and KiddoEnglish4Kids report separately; their numbers are never merged.</p>
