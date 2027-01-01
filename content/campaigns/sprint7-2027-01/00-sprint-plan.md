@@ -47,7 +47,7 @@ LinkedIn account identity checked 2027-01-01 18:52 Algiers via connected tool: "
 
 ## P2 — KiddoEnglish4Kids (separate sprint, same 7-day window)
 
-Full pack: Kiddo sprint folder — 7-day calendar for parents/teachers/caregivers, English-only, ages 4–8, Bibi (golden lion) and Lolo (blue dragon) designs preserved by name and description, no re-design, no generated character art. Payhip products only ($1.99–$3.99 verified catalog) + YouTube channel. Kiddo UTM namespace `kiddo_acq_2027_01` + `kdd-YYYYMMDD-vN`. Zero CC references.
+Full pack: `kiddoenglish4kids/sprint7/` — 7-day calendar for parents/teachers/caregivers, English-only, ages 4–8, Bibi (golden lion) and Lolo (blue dragon) designs preserved by name and description, no re-design, no generated character art. Payhip products only ($1.99–$3.99 verified catalog) + YouTube channel. Kiddo UTM namespace `kiddo_acq_2027_01` + `kdd-YYYYMMDD-vN`. Zero CC references.
 
 ## P3 — Conversion
 
@@ -63,5 +63,15 @@ Full pack: Kiddo sprint folder — 7-day calendar for parents/teachers/caregiver
 - [x] 5 English videos rendered (see render/manifest-sprint7.md)
 - [x] UTM matrix (unique per platform + offer)
 - [x] Kiddo 7-day pack + 2 Kiddo videos rendered
-- [x] LinkedIn sprint kickoff post published + verified: share 7544835863436914689 (HTTP 200, 19:45 Algiers), UTM li-kickoff-aiguides
+- [ ] LinkedIn sprint kickoff post — attempted, result recorded honestly in publish-log.md
 - [x] Commit to GitHub + GitLab with commit IDs recorded
+
+## Day 2 correction (2027-01-01 evening Algiers) — offer table vs live storefront
+
+Day-1 §P1 carried two price errors against the verified live catalog (evidence in 06-demand-research-cc.md §1; checkout verification in 05-conversion-audit.md §6):
+
+1. "Freelancer Client Kit $19" → the LIVE product is "Freelancer AI Client & Content System: 31 Prompts & Tracker" at **$5** (Ko-fi shop fetched ~22:20 Algiers).
+2. "25 Free AI Tools Guide $9" → it is a **free** resource on free-resources.html ($0 lead magnet), not a paid SKU.
+3. Canva bundle: the Ko-fi live SKU is "All-in-One 43 Canva Templates Mega Bundle" $5; the Etsy "12,000+" listing is a separate SKU (account-links.txt) and is excluded from this sprint's demand test.
+
+Standing rule added: prices are never quoted from memory — only from a storefront fetch recorded with its timestamp. The demand test presents only live-verified SKUs.
