@@ -75,3 +75,38 @@
     }
   }, true);
 })();
+
+// --- Game tracking (Platform Expansion, 2027-01-02): Games Studio / AQOOL lane ---
+// Backward-compatible addition: original behavior above is untouched.
+// Pages declare <body data-game-id="..." data-game-title="..."> and call
+// window.AoraFlowTrack.game.visit() / .play() / .outbound(method).
+(function () {
+  var FALLBACK = { id: 'k1954l1f65wmqe3ohvj5c4j2x3f41p6h', title: 'AQOOL Daily Word (عقول)' };
+
+  function meta() {
+    var b = document.body;
+    var props = {
+      game_id: (b && b.getAttribute('data-game-id')) || FALLBACK.id,
+      game_title: (b && b.getAttribute('data-game-title')) || FALLBACK.title,
+      page: window.location.pathname
+    };
+    return props;
+  }
+
+  function capture(event, extra) {
+    if (!window.posthog) { return; }
+    try {
+      var props = meta();
+      var extraProps = extra || {};
+      for (var k in extraProps) { props[k] = extraProps[k]; }
+      window.posthog.capture(event, props);
+    } catch (e) { /* analytics down */ }
+  }
+
+  window.AoraFlowTrack = window.AoraFlowTrack || {};
+  window.AoraFlowTrack.game = {
+    visit: function () { capture('game_visit'); },
+    play: function () { capture('game_play_click'); },
+    outbound: function (method) { capture('game_session_outbound', { method: method || 'unknown' }); }
+  };
+})();
