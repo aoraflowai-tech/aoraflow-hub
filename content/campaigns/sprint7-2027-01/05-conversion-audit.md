@@ -32,7 +32,7 @@ P3 of the directive: audit every landing page and checkout destination, test all
 
 ## 4. Discipline rules enforced
 
-1. Impressions are never reported as customers; clicks are never reported as sales — the daily report states "no data yet" where a dashboard read is still pending.
+1. Impressions are never reported as customers; clicks are never reported as sales — the daily report below states "no data yet" where a dashboard read is still pending.
 2. Every future publish adds its own UTM row to the matrix BEFORE posting (proven again today with li-kickoff-aiguides).
 3. No duplicate posts: today's kickoff post uses a new angle + new namespace (sprint7_jan), distinct from all cclaunch_w1/growth_w1 posts of 2026-12-31 and the 14:10 corner-1 post of today.
 4. Pillar isolation verified in every artifact: no `kiddo_` tag in CC files; no CC/Ko-fi reference in Kiddo files.
@@ -43,3 +43,17 @@ P3 of the directive: audit every landing page and checkout destination, test all
 2. Ko-fi/Payhip machine checks blocked by bot protection — keep manual browser spot-checks weekly.
 3. BayDeep affiliate_orders not connected yet — first 48h attribution window starts after the first s.click placements go live on TikTok/YouTube (manual upload pending).
 4. TikTok/YouTube/Kiddo-YouTube handles have no publish API — manual uploads from the ready packs (2 min/video).
+
+## 6. Day 2 checkout verification (2027-01-01 ~22:18–22:30 Algiers — browser-equivalent page fetches)
+
+| Destination | Method | Result |
+|---|---|---|
+| ko-fi.com/creativecornerla (storefront) | page fetch | OK — store "Creative Corner" live; product cards with "Go to Shop"; Tip / membership options present |
+| ko-fi.com/creativecornerla/shop (full catalog) | page fetch | OK — 7 products listed, ALL $5; exact titles recorded in 06-demand-research-cc.md §1; "Pay with Card" + PayPal checkout visible |
+| payhip.com/KiddoEnglish4kids | page fetch | OK — 11 products $1.99–$3.99; shopping-cart section present; zero free products on the page |
+| hub home / campaigns/creativecornerla/ (bare + kickoff UTM) / free-resources / partners / services | curl -L | HTTP 200 ×6 (~22:25 Algiers). The `.html` variant of the campaign URL is 404 — it was never a documented destination. One fetch-tool read of the live campaign URL returned 404 at ~22:2x; curl re-tests returned 200 — recorded as a fetch-tool anomaly, flagged for watch |
+| campaign page tracking chain | HTML read | posthog referenced 11×, newsletter form present, track.js loaded (`../../assets/js/track.js`) — visitor→click instrumentation live |
+
+Checkout-experience honest limit: buy buttons and cart confirmed visible; NO real test purchase was executed (payment credentials are never used) — completing a real $1.99–$5 transaction remains an owner-side manual check.
+
+Day-1 blockers still open: PostHog dashboard read access; TikTok/YouTube manual uploads; BayDeep affiliate_orders 48h window not started.
