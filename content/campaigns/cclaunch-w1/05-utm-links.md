@@ -5,6 +5,7 @@ Base: https://aoraflowai-tech.github.io/aoraflow-hub/campaigns/creativecornerla/
 | Channel | Asset | Link |
 |---|---|---|
 | LinkedIn | Launch post | .../campaigns/creativecornerla/?utm_source=linkedin&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=launch-post |
+| LinkedIn | Corner 1 post — free tool replacements | .../campaigns/creativecornerla/?utm_source=linkedin&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=corner1-free-tools |
 | TikTok | Bio link | .../campaigns/creativecornerla/?utm_source=tiktok&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=bio |
 | TikTok | Video 1 description | .../campaigns/creativecornerla/?utm_source=tiktok&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=v1 |
 | TikTok | Video 2 description | .../campaigns/creativecornerla/?utm_source=tiktok&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=v2 |
@@ -12,6 +13,7 @@ Base: https://aoraflowai-tech.github.io/aoraflow-hub/campaigns/creativecornerla/
 | TikTok | Video 4 description | .../campaigns/creativecornerla/?utm_source=tiktok&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=v4 |
 | TikTok | Video 5 description | .../campaigns/creativecornerla/?utm_source=tiktok&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=v5 |
 | YouTube | Shorts bio | .../campaigns/creativecornerla/?utm_source=youtube&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=shorts-bio |
+| YouTube | Shorts video 1 description (2027-01-01) | .../campaigns/creativecornerla/?utm_source=youtube&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=shorts-v1 |
 | Pinterest | Pins 1-10 | .../campaigns/creativecornerla/?utm_source=pinterest&utm_medium=social&utm_campaign=cclaunch_w1&utm_content=pin01 (pin02 ... pin10) |
 | Ko-fi | Product descriptions back-link | .../campaigns/creativecornerla/?utm_source=kofi&utm_medium=referral&utm_campaign=cclaunch_w1&utm_content=store-desc |
 
