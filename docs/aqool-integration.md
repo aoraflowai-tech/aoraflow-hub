@@ -1,7 +1,7 @@
 # AQOOL Games Integration — Status & Claims Record
 
 Created: 2027-01-02 (Sprint Day 2 / platform expansion directive, section A).
-Branch: `feature/aqool-games` → merge to `main` only after approval.
+Branch `feature/aqool-games`: **merged into `main` on 2027-01-02 via PR #7** (merge commit `e01e94e1eae14cf5ccf010bba9aba8d87188526e`) after owner approval of the Jan-2 execution list.
 
 ## 1. What was integrated (and what was deliberately not)
 
@@ -20,7 +20,7 @@ Nothing on the hub claims monetization results until the GameMonetize dashboard 
 
 | Check | Status (2027-01-02) |
 |---|---|
-| Embed playable | Implemented (iframe + outbound link). Live-URL verification happens after merge to `main` + Pages build. |
+| Embed playable | **Implemented and live-verified (2027-01-02, post-merge).** GitHub Pages build live: landing page HTTP 200 (9,247 bytes; game ID present twice; `data-game` declaration and honest status box present); games directory and hub home Games section live ("Play something."). |
 | GameMonetize SDK loaded / verified | **PENDING** — not verified yet; no SDK-level code was added. |
 | GameMonetize activation status | **PENDING** — not verified in the GameMonetize dashboard. |
 | Ad revenue | **$0 recorded / $0 claimed.** No revenue number is written anywhere until read from the GameMonetize dashboard. |
@@ -61,3 +61,9 @@ Dashboard mapping (when PostHog access is granted): separate insights for games 
 - `CHANGELOG.md` — new changelog file with this entry
 - `docs/aqool-integration.md` — this file
 - `docs/platform-expansion-map.md` — nine-module implementation map + dependency list
+
+## 7. Merge & post-merge record
+
+- 2027-01-02: owner approved execution of the Jan-2 list; PR #7 merged into `main` (merge commit `e01e94e1eae14cf5ccf010bba9aba8d87188526e`). Post-merge live checks recorded in the hub publish-log.
+- 2027-01-02: `track.js` gained a test-mode separation block — sessions opened with `?test=1` (or `?posthog_test=1`) register a persistent `test_mode` super property so every event in that session (utm_touch, cta_click, newsletter, `game_*`) is tagged and excluded from real-traffic dashboards. `dashboard.html` gained the Games-lane insight rows (zero recorded until first PostHog read).
+- Standing rule unchanged: `game_*` numbers stay at documented zero until read from PostHog; no test session has been fired in production by us.

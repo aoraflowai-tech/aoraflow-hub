@@ -2,7 +2,20 @@
 
 All notable changes to the hub. Newest first. Values and claims follow the project honesty rules: nothing is claimed as published/verified without evidence; pending checks are written as pending.
 
-## 2027-01-02 — Platform expansion: AQOOL Games integration (branch `feature/aqool-games`, pending approval)
+## 2027-01-02 — Post-merge completion: live verification + test/real separation
+
+### Changed
+- PR #7 (`feature/aqool-games`) merged into `main` after owner approval of the Jan-2 execution list (merge commit `e01e94e1eae14cf5ccf010bba9aba8d87188526e`) — GitHub Pages build live the same hour.
+- `assets/js/track.js` — appended test-mode separation block: sessions opened with `?test=1` (or `?posthog_test=1`) register a persistent `test_mode` super property, tagging every event in that session (utm_touch, cta_click, newsletter attribution, `game_*`) and excluding it from real-traffic dashboards. Backward compatible; no event shape changes; real sessions are never tagged.
+- `dashboard.html` — new "Games lane" section: `game_visit` / `game_play_click` / `game_session_outbound` rows (zero recorded until first PostHog read) + GameMonetize ad-revenue row pending the owner dashboard read.
+- `docs/aqool-integration.md` — embed row updated to live-verified with post-merge evidence; new §7 merge & post-merge record.
+
+### Verified post-merge (2027-01-02 ~00:08 Algiers, UTC+1)
+- `games/aqool-daily-word.html` HTTP 200, 9,247 bytes; game ID `k1954l1f65wmqe3ohvj5c4j2x3f41p6h` present twice; `data-game` declaration + honest status box present.
+- `games/index.html` and hub home: "Play something." Games section live.
+- No PostHog test session fired; `game_*` counts stay at documented zero until the first dashboard read.
+
+## 2027-01-02 — Platform expansion: AQOOL Games integration (merged to main via PR #7, 2027-01-02)
 
 ### Added
 - `games/index.html` — games directory page ("Play something." lane, AoraFlow-brand only).
