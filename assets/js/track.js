@@ -76,37 +76,73 @@
   }, true);
 })();
 
-// --- Game tracking (Platform Expansion, 2027-01-02): Games Studio / AQOOL lane ---
-// Backward-compatible addition: original behavior above is untouched.
-// Pages declare <body data-game-id="..." data-game-title="..."> and call
-// window.AoraFlowTrack.game.visit() / .play() / .outbound(method).
+// --- Games tracking (AQOOL Games integration) ---
+// Pages declare data-game="<key>" to enable game analytics. Auto-fires game_visit
+// on page load; data-game-action="play|outbound" buttons fire the matching event.
 (function () {
-  var FALLBACK = { id: 'k1954l1f65wmqe3ohvj5c4j2x3f41p6h', title: 'AQOOL Daily Word (عقول)' };
+  var GAMES = {
+    'aqool-daily-word': {
+      id: 'k1954l1f65wmqe3ohvj5c4j2x3f41p6h',
+      title: 'AQOOL Daily Word (عقول)',
+      provider: 'GameMonetize'
+    }
+  };
 
-  function meta() {
-    var b = document.body;
-    var props = {
-      game_id: (b && b.getAttribute('data-game-id')) || FALLBACK.id,
-      game_title: (b && b.getAttribute('data-game-title')) || FALLBACK.title,
+  function gameMeta() {
+    var el = document.querySelector('[data-game]');
+    if (!el) { return null; }
+    var key = el.getAttribute('data-game');
+    var known = GAMES[key] || { id: key, title: key, provider: 'unknown' };
+    return {
+      game_key: key,
+      game_id: known.id,
+      game_title: known.title,
+      game_provider: known.provider,
       page: window.location.pathname
     };
-    return props;
   }
 
-  function capture(event, extra) {
+  function captureGame(event, extra) {
     if (!window.posthog) { return; }
+    var meta = gameMeta();
+    if (!meta) { return; }
     try {
-      var props = meta();
+      var props = {};
+      var k;
+      for (k in meta) { props[k] = meta[k]; }
       var extraProps = extra || {};
-      for (var k in extraProps) { props[k] = extraProps[k]; }
+      for (k in extraProps) { props[k] = extraProps[k]; }
       window.posthog.capture(event, props);
-    } catch (e) { /* analytics down */ }
+    } catch (err) { /* analytics down */ }
   }
 
   window.AoraFlowTrack = window.AoraFlowTrack || {};
   window.AoraFlowTrack.game = {
-    visit: function () { capture('game_visit'); },
-    play: function () { capture('game_play_click'); },
-    outbound: function (method) { capture('game_session_outbound', { method: method || 'unknown' }); }
+    visit: function () { captureGame('game_visit'); },
+    play: function () { captureGame('game_play_click'); },
+    outbound: function (target) { captureGame('game_session_outbound', { target: target || 'unknown' }); }
   };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (gameMeta()) {
+      window.AoraFlowTrack.game.visit();
+    }
+  });
+
+  // Delegate clicks on data-game-action buttons (play / outbound)
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== document) {
+      if (el.hasAttribute && el.hasAttribute('data-game-action')) {
+        var action = el.getAttribute('data-game-action');
+        if (action === 'play') {
+          window.AoraFlowTrack.game.play();
+        } else if (action === 'outbound') {
+          window.AoraFlowTrack.game.outbound(el.getAttribute('data-game-target') || 'unknown');
+        }
+        break;
+      }
+      el = el.parentNode;
+    }
+  }, true);
 })();
